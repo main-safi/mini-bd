@@ -1,0 +1,2 @@
+request_id,submitted_utc,discord_username,discord_user_id,membership_status,ip_address,verified_utc,sla_due_utc,status,notes
+MBD-20261229-0001,2026-12-29T10:25:00Z,example_user,123456789012345678,Former Member (After Leaving),Unavailable,,2027-01-28T10:25:00Z,Pending Verification,Sample row
