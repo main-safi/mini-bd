@@ -1,58 +1,53 @@
 document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  const progress = document.getElementById("scrollProgress");
-  if (progress) {
-    const updateProgress = () => {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
-      progress.style.width = `${pct}%`;
+  const meter = document.getElementById("scrollMeter");
+  if (meter) {
+    const syncMeter = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      meter.style.width = `${max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0}%`;
     };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
+    window.addEventListener("scroll", syncMeter, { passive: true });
+    syncMeter();
   }
 
-  const toggle = document.getElementById("navToggle");
+  const btn = document.getElementById("menuBtn");
   const nav = document.getElementById("siteNav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const expanded = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!expanded));
-      nav.classList.toggle("open", !expanded);
+  if (btn && nav) {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      nav.classList.toggle("open", !open);
     });
-
-    nav.querySelectorAll("a").forEach((link) => {
+    nav.querySelectorAll("a").forEach((link) =>
       link.addEventListener("click", () => {
-        toggle.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-expanded", "false");
         nav.classList.remove("open");
-      });
-    });
-
+      })
+    );
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && nav.classList.contains("open")) {
-        toggle.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-expanded", "false");
         nav.classList.remove("open");
-        toggle.focus();
+        btn.focus();
       }
     });
   }
 });
 
-window.showToast = function showToast(message) {
-  let toast = document.getElementById("appToast");
-  if (!toast) {
-    toast = document.createElement("div");
-    toast.id = "appToast";
-    toast.className = "toast";
-    toast.setAttribute("role", "status");
-    toast.setAttribute("aria-live", "polite");
-    document.body.appendChild(toast);
+window.showToast = function showToast(msg) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "toast";
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    el.setAttribute("aria-live", "polite");
+    document.body.appendChild(el);
   }
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(window.__toastTimer);
-  window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+  el.textContent = msg;
+  el.classList.add("open");
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => el.classList.remove("open"), 2400);
 };
