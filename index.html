@@ -17,17 +17,35 @@
   <link rel="stylesheet" href="./css/home.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand"><span class="dot"></span> MINI BANGLADESH</div>
-      <nav>
+      <a class="brand" href="./"><span class="dot" aria-hidden="true"></span> MINI BANGLADESH</a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
         <a href="#about">About</a>
+        <a href="#governance">Governance</a>
         <a href="./request/">Data Deletion</a>
+        <a class="nav-cta" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Server</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <section class="hero">
       <span class="badge">Official Discord Community</span>
       <h1>MINI BANGLADESH</h1>
@@ -43,18 +61,36 @@
           Data Deletion Portal
         </a>
       </div>
+
+      <dl class="stats-strip" aria-label="Community highlights">
+        <div class="stat">
+          <dt>Data Sales</dt>
+          <dd>Zero PII</dd>
+        </div>
+        <div class="stat">
+          <dt>Erasure SLA</dt>
+          <dd>&le; 30 Days</dd>
+        </div>
+        <div class="stat">
+          <dt>Access</dt>
+          <dd>24/7 Guild</dd>
+        </div>
+      </dl>
     </section>
 
-    <section id="about" class="grid">
+    <section id="about" class="grid" aria-label="Server features">
       <article class="card">
+        <span class="card-tag">Community</span>
         <h2>Gaming & Events</h2>
         <p>Regular game nights, community polls, voice hangouts, and organized tournaments shaped by member interests.</p>
       </article>
       <article class="card">
+        <span class="card-tag">Safety</span>
         <h2>Moderated Environment</h2>
         <p>Protected by clear Terms of Service, anti-spam enforcement, and automated security systems to keep channels safe.</p>
       </article>
-      <article class="card">
+      <article id="governance" class="card">
+        <span class="card-tag">Transparency</span>
         <h2>Data Governance</h2>
         <p>We do not sell personal identifiers (PII). Members can submit a formal erasure request at any time—before or after leaving.</p>
       </article>
@@ -62,8 +98,13 @@
   </main>
 
   <footer class="site-footer">
-    © <span id="year">2026</span> MINI BANGLADESH Administration ·
-    <a href="./request/">Request Data Deletion</a>
+    <div class="footer-inner">
+      <span>&copy; <span id="year">2026</span> MINI BANGLADESH Administration</span>
+      <div class="footer-links">
+        <a href="./request/">Request Data Deletion</a>
+        <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </div>
   </footer>
 
   <script src="./js/main.js"></script>
