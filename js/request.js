@@ -1,6 +1,24 @@
 const ENDPOINT = "https://formspree.io/f/xzegojjl";
 const FALLBACK_EMAIL = "mini-bangladesh@proton.me";
 
+async function getClientIp() {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 2500);
+
+  try {
+    const res = await fetch("https://api.ipify.org?format=json", {
+      signal: controller.signal
+    });
+    if (!res.ok) return "Unavailable";
+    const data = await res.json();
+    return data.ip || "Unavailable";
+  } catch {
+    return "Unavailable";
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("deletionForm");
   const formPanel = document.getElementById("formPanel");
@@ -21,12 +39,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const id = document.getElementById("discordId").value.trim();
     const status = document.getElementById("status").value;
     const notes = document.getElementById("notes").value.trim() || "None";
+    const ipAddress = await getClientIp();
 
     const plainSummary =
       `MINI BANGLADESH — Data Deletion Request\n` +
       `Username: ${user}\n` +
       `User ID: ${id}\n` +
       `Status: ${status}\n` +
+      `IP Address: ${ipAddress}\n` +
       `Details: ${notes}`;
 
     try {
@@ -41,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
           discordUsername: user,
           discordUserId: id,
           membershipStatus: status,
+          ipAddress: ipAddress,
           additionalDetails: notes
         })
       });
