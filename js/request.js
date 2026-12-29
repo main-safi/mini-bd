@@ -1,4 +1,4 @@
-const ADMIN_EMAIL = "YOUR_CONTACT_EMAIL@gmail.com";
+const ADMIN_EMAIL = "mini-bangladesh@proton.me";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("deletionForm");
