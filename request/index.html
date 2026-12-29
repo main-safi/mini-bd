@@ -4,40 +4,39 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Data Deletion Request — MINI BANGLADESH</title>
-  <meta name="description" content="Submit a formal data erasure request for MINI BANGLADESH with a 30-day SLA." />
+  <meta name="description" content="Submit a data erasure request for MINI BANGLADESH under the 30-day SLA." />
   <link rel="canonical" href="https://main-safi.github.io/mini-bd/request/" />
-
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/request.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="header-inner narrow">
-      <a class="brand" href="../"><span class="dot" aria-hidden="true"></span> MINI BANGLADESH</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+  <header class="topbar">
+    <div class="wrap wrap-narrow topbar-inner">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">BD</span> MINI BANGLADESH</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <nav class="nav" id="siteNav" aria-label="Primary">
         <a href="../">Home</a>
         <a href="../terms/">Terms &amp; Privacy</a>
-        <a class="nav-cta" href="./">Deletion Portal</a>
+        <a class="nav-invite" href="./">Deletion Portal</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container narrow">
+  <main id="main-content" class="wrap wrap-narrow" style="padding-block: clamp(2rem, 5vw, 3.6rem) 3rem;">
     <div class="page-head">
-      <span class="badge">Privacy &amp; Erasure</span>
+      <span class="kicker">Privacy &amp; Erasure</span>
       <h1 class="page-title">Data Erasure &amp; Deletion Request</h1>
-      <p class="subtitle">Request deletion of eligible MINI BANGLADESH telemetry before or after leaving the server.</p>
+      <p class="subtitle">Request deletion of eligible MINI BANGLADESH telemetry before or after leaving.</p>
     </div>
 
     <div class="steps" aria-label="Request steps">
       <div class="step active"><span>1</span> Submit ID</div>
-      <div class="step"><span>2</span> Verify Ownership</div>
+      <div class="step"><span>2</span> Verify</div>
       <div class="step"><span>3</span> Purged &le; 30d</div>
     </div>
 
@@ -75,7 +74,7 @@
         </label>
 
         <div id="formError" class="form-error hidden" role="alert"></div>
-        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Submit Deletion Request</button>
+        <button type="submit" id="submitBtn" class="btn btn-teal btn-full">Submit Deletion Request</button>
       </form>
     </div>
 
@@ -84,8 +83,8 @@
       <h2>Request Received</h2>
       <p>Logged for <strong id="submittedUser"></strong>.</p>
       <div class="thank-actions">
-        <button type="button" id="copyReceiptBtn" class="btn btn-secondary">Copy Request Receipt</button>
-        <a href="../" class="btn btn-primary">Return to Home</a>
+        <button type="button" id="copyReceiptBtn" class="btn btn-ghost">Copy Request Receipt</button>
+        <a href="../" class="btn btn-teal">Return to Home</a>
       </div>
       <p id="copyStatus" class="copy-status hidden"></p>
     </div>
@@ -93,10 +92,10 @@
     <p class="notice">SLA: up to 30 calendar days after verification. Immutable security and legally mandated records remain excluded.</p>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner narrow">
+  <footer class="foot">
+    <div class="wrap wrap-narrow foot-inner">
       <span>&copy; <span id="year">2026</span> MINI BANGLADESH Administration</span>
-      <div class="footer-links">
+      <div class="foot-links">
         <a href="../">Home</a>
         <a href="../terms/">Terms &amp; Privacy</a>
       </div>
