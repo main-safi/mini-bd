@@ -8,42 +8,41 @@
   <link rel="stylesheet" href="./css/main.css" />
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./"><span class="dot" aria-hidden="true"></span> MINI BANGLADESH</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="siteNav">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">BD</span> MINI BANGLADESH</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
         <span></span><span></span><span></span>
       </button>
-      <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <nav class="nav" id="siteNav" aria-label="Primary">
         <a href="./">Home</a>
         <a href="./terms/">Terms &amp; Privacy</a>
         <a href="./request/">Data Deletion</a>
-        <a class="nav-cta" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Server</a>
+        <a class="nav-invite" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Server</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="container narrow" style="text-align:center; padding-top:4.5rem;">
-    <span class="badge">Route Not Found</span>
-    <h1 style="font-size:clamp(2rem,5vw,3rem); margin-bottom:0.65rem;">404 — Channel Missing</h1>
-    <p style="color:var(--muted); max-width:46ch; margin:0 auto 1.6rem;">
-      That page does not exist in the <strong>MINI BANGLADESH</strong> portal. Return to the dashboard,
-      read the charter, or open the Discord invite.
+  <main id="main-content" class="wrap wrap-narrow" style="text-align:center; padding-top:4.5rem;">
+    <span class="kicker">404</span>
+    <h1 style="font-family:var(--font-display); font-size:clamp(2rem,5vw,3rem); margin-top:0.75rem;">Channel not found</h1>
+    <p style="color:var(--ink-dim); max-width:44ch; margin:0.65rem auto 1.6rem;">
+      That route does not exist on <strong>MINI BANGLADESH</strong>.
     </p>
     <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.75rem;">
-      <a class="btn btn-primary" href="./">Back to Home</a>
-      <a class="btn btn-secondary" href="./request/">Deletion Portal</a>
-      <a class="btn btn-secondary" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Discord</a>
+      <a class="btn btn-teal" href="./">Home</a>
+      <a class="btn btn-ghost" href="./request/">Deletion Portal</a>
+      <a class="btn btn-ghost" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
+  <footer class="foot">
+    <div class="wrap foot-inner">
       <span>&copy; <span id="year">2026</span> MINI BANGLADESH Administration</span>
-      <div class="footer-links">
+      <div class="foot-links">
         <a href="./terms/">Terms &amp; Privacy</a>
         <a href="./request/">Request Data Deletion</a>
         <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
