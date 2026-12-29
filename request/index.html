@@ -27,7 +27,7 @@
       retained by MINI BANGLADESH Authorized Processors—whether you are currently in the server or have already left.
     </p>
 
-    <div class="panel">
+    <div class="panel" id="formPanel">
       <form id="deletionForm">
         <label for="discordUser">Discord Username</label>
         <input id="discordUser" name="discordUser" type="text" placeholder="e.g. username" required />
@@ -51,12 +51,26 @@
           </label>
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Submit Deletion Request</button>
+        <p id="formError" class="form-error hidden"></p>
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Submit Deletion Request</button>
       </form>
     </div>
 
+    <div class="panel thank-you hidden" id="thankYouPanel">
+      <div class="check-circle">✓</div>
+      <h2>Request Received</h2>
+      <p>
+        Thank you. Your formal data deletion request for <strong id="submittedUser"></strong>
+        has been sent to the MINI BANGLADESH Administration.
+      </p>
+      <p class="sla-note">
+        We may contact you for verification prior to execution. Eligible personal data is scheduled for removal within <strong>30 calendar days</strong>.
+      </p>
+      <a href="../" class="btn btn-secondary">Return to Home</a>
+    </div>
+
     <p class="notice">
-      Submitting this form opens your email client pre-addressed to the MINI BANGLADESH Administration so you have a dated record of your request. Processing SLA: up to 30 calendar days after verification.
+      Submitting this form sends your request to the MINI BANGLADESH Administration. Processing SLA: up to 30 calendar days after verification.
     </p>
   </main>
 
