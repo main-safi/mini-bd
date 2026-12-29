@@ -1,4 +1,5 @@
-const ENDPOINT = "https://formsubmit.co/ajax/mini-bangladesh@proton.me";
+const ENDPOINT = "https://formspree.io/f/xzegojjl";
+const FALLBACK_EMAIL = "mini-bangladesh@proton.me";
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("deletionForm");
@@ -21,6 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const status = document.getElementById("status").value;
     const notes = document.getElementById("notes").value.trim() || "None";
 
+    const plainSummary =
+      `MINI BANGLADESH — Data Deletion Request\n` +
+      `Username: ${user}\n` +
+      `User ID: ${id}\n` +
+      `Status: ${status}\n` +
+      `Details: ${notes}`;
+
     try {
       const response = await fetch(ENDPOINT, {
         method: "POST",
@@ -29,24 +37,34 @@ document.addEventListener("DOMContentLoaded", () => {
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          _subject: `Data Deletion Request - ${user} (${id})`,
-          _captcha: "false",
-          "Discord Username": user,
-          "Discord User ID": id,
-          "Membership Status": status,
-          "Additional Details": notes
+          subject: `Data Deletion Request - ${user} (${id})`,
+          discordUsername: user,
+          discordUserId: id,
+          membershipStatus: status,
+          additionalDetails: notes
         })
       });
 
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        throw new Error("Submission failed. Please try again.");
+        throw new Error(data.error || `HTTP ${response.status}`);
       }
 
       submittedUser.textContent = `${user} (${id})`;
       formPanel.classList.add("hidden");
       thankYouPanel.classList.remove("hidden");
     } catch (err) {
-      formError.textContent = "Could not send your request right now. Please try again in a moment.";
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(plainSummary).catch(() => {});
+      }
+
+      const subject = encodeURIComponent(`Data Deletion Request - ${user} (${id})`);
+      const body = encodeURIComponent(plainSummary);
+
+      formError.innerHTML =
+        `Automated endpoint unavailable (${err.message || "network error"}). ` +
+        `Your request text was copied—<a href="mailto:${FALLBACK_EMAIL}?subject=${subject}&body=${body}">open email client</a> ` +
+        `or send it manually to <strong>${FALLBACK_EMAIL}</strong>.`;
       formError.classList.remove("hidden");
       submitBtn.disabled = false;
       submitBtn.textContent = "Submit Deletion Request";
