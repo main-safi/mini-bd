@@ -11,71 +11,131 @@
   <link rel="stylesheet" href="../css/request.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header">
     <div class="header-inner narrow">
-      <div class="brand"><span class="dot"></span> MINI BANGLADESH</div>
-      <nav>
-        <a href="../">← Back to Home</a>
+      <a class="brand" href="../"><span class="dot" aria-hidden="true"></span> MINI BANGLADESH</a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../#governance">Governance</a>
+        <a class="nav-cta" href="./">Deletion Portal</a>
       </nav>
     </div>
   </header>
 
-  <main class="container narrow">
-    <h1 class="page-title">Data Erasure & Deletion Request</h1>
-    <p class="subtitle">
-      Submit a formal request to delete personal identifiers and associated server-level telemetry
-      retained by MINI BANGLADESH Authorized Processors—whether you are currently in the server or have already left.
-    </p>
+  <main id="main-content" class="container narrow">
+    <div class="page-head">
+      <span class="badge">Privacy & Erasure</span>
+      <h1 class="page-title">Data Erasure & Deletion Request</h1>
+      <p class="subtitle">
+        Submit a formal request to delete personal identifiers and associated server-level telemetry
+        retained by MINI BANGLADESH Authorized Processors—whether you are currently in the server or have already left.
+      </p>
+    </div>
+
+    <div class="steps" aria-label="Request process">
+      <div class="step active"><span>1</span> Submit ID</div>
+      <div class="step"><span>2</span> Verify Ownership</div>
+      <div class="step"><span>3</span> Purged &le; 30d</div>
+    </div>
 
     <div class="panel" id="formPanel">
-      <form id="deletionForm">
-        <label for="discordUser">Discord Username</label>
-        <input id="discordUser" name="discordUser" type="text" placeholder="e.g. username" required />
+      <form id="deletionForm" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="discordUser">Discord Username</label>
+            <input id="discordUser" name="discordUser" type="text" autocomplete="username" placeholder="e.g. username" required />
+            <small class="hint">Your current handle or last known display name.</small>
+          </div>
 
-        <label for="discordId">Discord User ID (17–19 digits)</label>
-        <input id="discordId" name="discordId" type="text" pattern="\d{17,19}" placeholder="e.g. 123456789012345678" required />
-
-        <label for="status">Membership Status</label>
-        <select id="status" name="status">
-          <option value="Active Member (Before Leaving)">Active Member (Before Leaving)</option>
-          <option value="Former Member (After Leaving)">Former Member (After Leaving)</option>
-        </select>
-
-        <label for="notes">Additional Details (Optional)</label>
-        <textarea id="notes" name="notes" rows="3" placeholder="Any specific bots, logs, or notes regarding your request."></textarea>
-
-        <div class="checkbox-row">
-          <input id="confirm" type="checkbox" required />
-          <label for="confirm">
-            I understand that verification may be required prior to deletion, eligible personal data is scheduled for removal within 30 calendar days, and irreversibly anonymized aggregate analytics or legally required security logs are excluded.
-          </label>
+          <div class="field">
+            <label for="discordId">Discord User ID</label>
+            <input
+              id="discordId"
+              name="discordId"
+              type="text"
+              inputmode="numeric"
+              pattern="\d{17,19}"
+              placeholder="e.g. 123456789012345678"
+              required
+            />
+            <small class="hint">17–19 digits (Developer Mode &rarr; Copy User ID).</small>
+          </div>
         </div>
 
-        <p id="formError" class="form-error hidden"></p>
-        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">Submit Deletion Request</button>
+        <div class="field">
+          <label for="status">Membership Status</label>
+          <select id="status" name="status">
+            <option value="Active Member (Before Leaving)">Active Member (Before Leaving)</option>
+            <option value="Former Member (After Leaving)">Former Member (After Leaving)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">Additional Details (Optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Any specific bots, logs, or notes regarding your request."></textarea>
+        </div>
+
+        <label class="checkbox-row" for="confirm">
+          <input id="confirm" type="checkbox" required />
+          <span>
+            I understand that verification may be required prior to deletion, eligible personal data is scheduled for removal within 30 calendar days, and irreversibly anonymized aggregate analytics or legally required security logs are excluded.
+          </span>
+        </label>
+
+        <div id="formError" class="form-error hidden" role="alert"></div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
+          Submit Deletion Request
+        </button>
       </form>
     </div>
 
-    <div class="panel thank-you hidden" id="thankYouPanel">
-      <div class="check-circle">✓</div>
+    <div class="panel thank-you hidden" id="thankYouPanel" aria-live="polite">
+      <div class="check-circle" aria-hidden="true">&#10003;</div>
       <h2>Request Received</h2>
       <p>
-        Thank you. Your formal data deletion request for <strong id="submittedUser"></strong>
-        has been sent to the MINI BANGLADESH Administration.
+        Your formal data deletion request for <strong id="submittedUser"></strong>
+        has been logged for the MINI BANGLADESH Administration.
       </p>
       <p class="sla-note">
-        We may contact you for verification prior to execution. Eligible personal data is scheduled for removal within <strong>30 calendar days</strong>.
+        Verification may be requested before execution. Eligible personal data is scheduled for removal within <strong>30 calendar days</strong>.
       </p>
-      <a href="../" class="btn btn-secondary">Return to Home</a>
+      <div class="thank-actions">
+        <button type="button" id="copyReceiptBtn" class="btn btn-secondary">Copy Request Receipt</button>
+        <a href="../" class="btn btn-primary">Return to Home</a>
+      </div>
+      <p id="copyStatus" class="copy-status hidden">Receipt copied to clipboard.</p>
     </div>
 
     <p class="notice">
-      Submitting this form sends your request to the MINI BANGLADESH Administration. Processing SLA: up to 30 calendar days after verification.
+      Processing SLA: up to 30 calendar days after verification. Immutable anti-abuse/security logs and legally mandated records remain excluded.
     </p>
   </main>
 
   <footer class="site-footer">
-    © <span id="year">2026</span> MINI BANGLADESH Administration · Privacy Policy & Data Governance
+    <div class="footer-inner narrow">
+      <span>&copy; <span id="year">2026</span> MINI BANGLADESH Administration</span>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="../#governance">Privacy Policy</a>
+      </div>
+    </div>
   </footer>
 
   <script src="../js/main.js"></script>
