@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="./css/main.css" />
   <link rel="stylesheet" href="./css/home.css" />
 </head>
-<body class="mee6-home">
+<body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
@@ -64,7 +64,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="site-nav" id="siteNav" aria-label="Primary">
-        <a href="#gate">7-Rule Gate</a>
+        <a href="#modules">Modules</a>
         <a href="./terms/">Terms &amp; Privacy</a>
         <a href="./request/">Data Deletion</a>
         <a class="nav-cta" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Server</a>
@@ -81,10 +81,10 @@
             <span class="badge">Bangladesh Discord Server</span>
             <span class="m-subpill">UTC+6 &middot; PDPA 2026</span>
           </div>
-          <h1>Your <span class="m-grad">BD Discord hub</span> with real guardrails.</h1>
+          <h1>A <span class="m-grad">teal-grade BD hub</span> built like a bot dashboard.</h1>
           <p class="m-lead">
             <strong>MINI BANGLADESH</strong> (মিনি বাংলাদেশ ডিসকর্ড সার্ভার) pairs gaming lobbies, events,
-            and voice hangouts with clear rules screening, zero PII brokering, and a 30-day erasure portal.
+            and voice hangouts with modular rules screening, zero PII brokering, and a 30-day erasure portal.
           </p>
           <div class="actions">
             <a class="btn btn-primary btn-lg" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">
@@ -128,6 +128,101 @@
             <a href="./request/">Deletion Portal &rarr;</a>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="m-strip" aria-label="Community pillars">
+      <div class="m-wrap m-strip-inner">
+        <span>Gaming &amp; Scrims</span><span aria-hidden="true">&bull;</span>
+        <span>Late-Night VC</span><span aria-hidden="true">&bull;</span>
+        <span>AutoMod &amp; Screening</span><span aria-hidden="true">&bull;</span>
+        <span>Bangla &amp; English</span><span aria-hidden="true">&bull;</span>
+        <span>30-Day Erasure SLA</span>
+      </div>
+    </section>
+
+    <section id="modules" class="m-section">
+      <div class="m-wrap">
+        <div class="m-section-head">
+          <div>
+            <span class="badge">Server Modules</span>
+            <h2>Everything configured for clarity</h2>
+            <p>Filter core moderation, community, and compliance modules.</p>
+          </div>
+          <div class="m-tabs" role="tablist" aria-label="Filter modules">
+            <button type="button" class="m-tab active" data-filter="all">All</button>
+            <button type="button" class="m-tab" data-filter="safety">Safety</button>
+            <button type="button" class="m-tab" data-filter="community">Community</button>
+          </div>
+        </div>
+
+        <div class="m-bento">
+          <article class="card" data-category="safety">
+            <span class="card-tag">Moderation</span>
+            <h3>7-Rule Screening Gate</h3>
+            <p>Blocks raids, DM promoters, and ban evaders before members enter main channels.</p>
+            <span class="cmd-pill">/screening verify</span>
+          </article>
+          <article class="card" data-category="community">
+            <span class="card-tag">Events</span>
+            <h3>Tournaments &amp; Polls</h3>
+            <p>Weekend brackets, watch parties, and community-voted game rotations in UTC+6.</p>
+            <span class="cmd-pill">/event schedule</span>
+          </article>
+          <article class="card" data-category="safety">
+            <span class="card-tag">Compliance</span>
+            <h3>30-Day Erasure Portal</h3>
+            <p>Self-serve deletion requests with MBD receipts, Formspree logging, and clipboard fallback.</p>
+            <span class="cmd-pill">/privacy erase</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="m-section m-faq">
+      <div class="m-wrap m-faq-wrap">
+        <div class="m-section-head">
+          <div>
+            <span class="badge">FAQ</span>
+            <h2>Quick answers before you join</h2>
+          </div>
+        </div>
+        <div class="m-faq-list">
+          <details class="m-faq-item" open>
+            <summary>How do I join MINI BANGLADESH?</summary>
+            <p>
+              Open <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">discord.gg/Rd5nW3EXcH</a>,
+              check all 7 rules above, and complete onboarding.
+            </p>
+          </details>
+          <details class="m-faq-item">
+            <summary>Do you sell member data or DMs?</summary>
+            <p>
+              No. We do not sell PII. Read the full <a href="./terms/">Terms &amp; Privacy Policy</a>.
+            </p>
+          </details>
+          <details class="m-faq-item">
+            <summary>How do I delete my data after leaving?</summary>
+            <p>
+              Submit your Discord username and 17–19 digit User ID at <a href="./request/">/request/</a> for processing within 30 calendar days after verification.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="m-cta-band">
+      <div class="m-wrap m-cta-inner">
+        <div>
+          <h2>Ready to join MINI BANGLADESH?</h2>
+          <p>Jump straight into the server or review the legal docs first.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary btn-lg" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">
+            Join Discord Server
+          </a>
+          <a class="btn btn-secondary btn-lg" href="./terms/">Terms &amp; Privacy</a>
+        </div>
       </div>
     </section>
   </main>
