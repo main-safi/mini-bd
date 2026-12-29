@@ -92,6 +92,11 @@
   font-size: 0.93rem;
 }
 
+.card p a {
+  color: #6ee7b7;
+  text-decoration: underline;
+}
+
 @media (max-width: 540px) {
   .actions .btn {
     flex: 1 1 100%;
