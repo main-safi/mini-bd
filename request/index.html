@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion Request — MINI BANGLADESH</title>
+  <meta name="description" content="Submit a formal data erasure and deletion request for MINI BANGLADESH Discord server telemetry before or after leaving the server." />
+  <link rel="canonical" href="https://main-safi.github.io/mini-bd/request/" />
+
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/request.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner narrow">
+      <div class="brand"><span class="dot"></span> MINI BANGLADESH</div>
+      <nav>
+        <a href="../">← Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <h1 class="page-title">Data Erasure & Deletion Request</h1>
+    <p class="subtitle">
+      Submit a formal request to delete personal identifiers and associated server-level telemetry
+      retained by MINI BANGLADESH Authorized Processors—whether you are currently in the server or have already left.
+    </p>
+
+    <div class="panel">
+      <form id="deletionForm">
+        <label for="discordUser">Discord Username</label>
+        <input id="discordUser" name="discordUser" type="text" placeholder="e.g. username" required />
+
+        <label for="discordId">Discord User ID (17–19 digits)</label>
+        <input id="discordId" name="discordId" type="text" pattern="\d{17,19}" placeholder="e.g. 123456789012345678" required />
+
+        <label for="status">Membership Status</label>
+        <select id="status" name="status">
+          <option value="Active Member (Before Leaving)">Active Member (Before Leaving)</option>
+          <option value="Former Member (After Leaving)">Former Member (After Leaving)</option>
+        </select>
+
+        <label for="notes">Additional Details (Optional)</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Any specific bots, logs, or notes regarding your request."></textarea>
+
+        <div class="checkbox-row">
+          <input id="confirm" type="checkbox" required />
+          <label for="confirm">
+            I understand that verification may be required prior to deletion, eligible personal data is scheduled for removal within 30 calendar days, and irreversibly anonymized aggregate analytics or legally required security logs are excluded.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Submit Deletion Request</button>
+      </form>
+    </div>
+
+    <p class="notice">
+      Submitting this form opens your email client pre-addressed to the MINI BANGLADESH Administration so you have a dated record of your request. Processing SLA: up to 30 calendar days after verification.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    © <span id="year">2026</span> MINI BANGLADESH Administration · Privacy Policy & Data Governance
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/request.js"></script>
+</body>
+</html>
