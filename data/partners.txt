@@ -2,4 +2,4 @@
 # Allowed invite domains: https://discord.gg/<code> or https://discord.com/invite/<code>
 # Categories: gaming, vc, community
 
-{"id":"DarkMeow","name":"Dark Meow City","handle":"@dmc","description":"a server for cat lover","members":70+,"category":"meow","logo":"https://cdn.discordapp.com/icons/1362161824400933036/daeea6d21e5454c02d4fe5a91968d6ee.webp?size=1280","banner":"https://dhicanada.ca/education/dhi-instructor-showcase","invite":"https://discord.gg/rZwnyPjsEP"}
+{"id":"DarkMeow","name":"Dark Meow City","handle":"@dmc","description":"a server for cat lover","members":70+,"category":"meow","logo":"https://cdn.discordapp.com/icons/1362161824400933036/daeea6d21e5454c02d4fe5a91968d6ee.webp?size=1280","banner":"https://img.magnific.com/free-vector/blue-abstract-background_698452-1708.jpg","invite":"https://discord.gg/rZwnyPjsEP"}
