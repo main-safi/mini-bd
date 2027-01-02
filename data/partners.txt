@@ -1,0 +1,7 @@
+# MINI BANGLADESH partner servers (one JSON object per line)
+# Allowed invite domains: https://discord.gg/<code> or https://discord.com/invite/<code>
+# Categories: gaming, vc, community
+
+{"id":"bd-scrims","name":"Dhaka Scrims","handle":"@dhakascrims","description":"Ranked lobbies, custom rooms, and weekend brackets.","members":1240,"category":"gaming","logo":"./assets/partner.png","banner":"./assets/banner.png","invite":"https://discord.gg/Rd5nW3EXcH"}
+{"id":"ctg-night-vc","name":"Chattogram Night VC","handle":"@ctgvc","description":"Late-night voice rooms, music bots, and casual hangouts.","members":680,"category":"vc","logo":"./assets/partner.png","banner":"./assets/banner.png","invite":"https://discord.gg/Rd5nW3EXcH"}
+{"id":"bd-creators","name":"BD Creators Hub","handle":"@bdcreators","description":"Clips, editing feedback, and community watch parties.","members":915,"category":"community","logo":"./assets/partner.png","banner":"./assets/banner.png","invite":"https://discord.gg/Rd5nW3EXcH"}
