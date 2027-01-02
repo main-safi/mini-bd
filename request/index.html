@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Data Deletion — MINI BANGLADESH</title>
+  <meta
+    name="description"
+    content="Submit a data deletion request for MINI BANGLADESH using your Discord username and 17-19 digit User ID."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://main-safi.github.io/mini-bd/request/" />
+
+  <link rel="stylesheet" href="../css/tokens.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">BD</span>
+        <span>MINI BANGLADESH</span>
+      </a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../#partners">Partners</a>
+        <a href="./" aria-current="page">Deletion</a>
+        <a href="../terms/">Terms &amp; Policy</a>
+        <a
+          class="nav-invite"
+          href="https://discord.gg/Rd5nW3EXcH"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join Now
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h1>Data Deletion Request</h1>
+          <p>Target SLA: within 30 calendar days after verification.</p>
+        </div>
+      </div>
+
+      <form
+        class="form-card"
+        id="deletionForm"
+        action="https://formspree.io/f/xzegojjl"
+        method="POST"
+        novalidate
+      >
+        <div class="field">
+          <label for="discordUsername">Discord Username</label>
+          <input
+            type="text"
+            id="discordUsername"
+            name="discord_username"
+            required
+            minlength="2"
+            maxlength="32"
+            autocomplete="username"
+            placeholder="e.g. yourname"
+          />
+          <span class="field-hint">Your current Discord handle (no password or token).</span>
+        </div>
+
+        <div class="field">
+          <label for="discordUserId">Discord User ID</label>
+          <input
+            type="text"
+            id="discordUserId"
+            name="discord_user_id"
+            required
+            inputmode="numeric"
+            pattern="\d{17,19}"
+            maxlength="19"
+            placeholder="17 to 19 digit numeric ID"
+            class="mono"
+          />
+          <span class="field-hint">Enable Developer Mode in Discord, right-click your profile, and Copy User ID.</span>
+        </div>
+
+        <div class="field">
+          <label for="contactEmail">Reply Email (optional)</label>
+          <input
+            type="email"
+            id="contactEmail"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="field">
+          <label for="requestNotes">Notes (optional)</label>
+          <textarea
+            id="requestNotes"
+            name="notes"
+            rows="4"
+            maxlength="1000"
+            placeholder="Any context for staff review..."
+          ></textarea>
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="confirmErasure" name="confirmed" required />
+          <span>
+            I confirm this is my account and understand requests are processed within 30 calendar days
+            after verification. Review <a href="../terms/">Terms &amp; Policy</a>.
+          </span>
+        </label>
+
+        <div class="cta-row">
+          <button type="submit" class="btn btn-primary" id="submitDeletionBtn">
+            Submit Deletion Request
+          </button>
+          <a class="btn btn-ghost" href="../">Cancel</a>
+        </div>
+
+        <div id="deletionStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; <span id="year">2026</span> MINI BANGLADESH</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../terms/">Terms &amp; Policy</a>
+        <a href="./">Data Deletion</a>
+        <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/deletion.js"></script>
+</body>
+</html>
