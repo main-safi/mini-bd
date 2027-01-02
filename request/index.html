@@ -4,8 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Data Deletion Request — MINI BANGLADESH</title>
-  <meta name="description" content="Submit a data erasure request for MINI BANGLADESH under the 30-day SLA." />
+  <meta
+    name="description"
+    content="Submit a PDPA 2026 data erasure request for MINI BANGLADESH (sister community of Bangali Chill Zone) under our 30-calendar-day SLA."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d9488" />
   <link rel="canonical" href="https://main-safi.github.io/mini-bd/request/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
   <link rel="stylesheet" href="../css/main.css" />
   <link rel="stylesheet" href="../css/request.css" />
 </head>
@@ -21,23 +30,26 @@
       </button>
       <nav class="nav" id="siteNav" aria-label="Primary">
         <a href="../">Home</a>
-        <a href="../terms/">Terms &amp; Privacy</a>
+        <a href="../terms-policy/">Terms &amp; Policy</a>
         <a class="nav-invite" href="./">Deletion Portal</a>
       </nav>
     </div>
   </header>
 
-  <main id="main-content" class="wrap wrap-narrow" style="padding-block: clamp(2rem, 5vw, 3.6rem) 3rem;">
+  <main id="main-content" class="wrap wrap-narrow request-main">
     <div class="page-head">
-      <span class="kicker">Privacy &amp; Erasure</span>
+      <span class="kicker">Privacy &amp; PDPA 2026 Erasure</span>
       <h1 class="page-title">Data Erasure &amp; Deletion Request</h1>
-      <p class="subtitle">Request deletion of eligible MINI BANGLADESH telemetry before or after leaving.</p>
+      <p class="subtitle">
+        Request deletion of eligible <strong>MINI BANGLADESH</strong> telemetry before or after leaving.
+        Processed within 30 calendar days after verification.
+      </p>
     </div>
 
     <div class="steps" aria-label="Request steps">
-      <div class="step active"><span>1</span> Submit ID</div>
-      <div class="step"><span>2</span> Verify</div>
-      <div class="step"><span>3</span> Purged &le; 30d</div>
+      <div class="step active" id="step1"><span>1</span> Submit ID</div>
+      <div class="step" id="step2"><span>2</span> Verify</div>
+      <div class="step" id="step3"><span>3</span> Purged &le; 30d</div>
     </div>
 
     <div class="panel" id="formPanel">
@@ -55,6 +67,15 @@
           </div>
         </div>
 
+        <details class="id-helper">
+          <summary>Need help finding your 17&ndash;19 digit User ID?</summary>
+          <ol>
+            <li>Open Discord and go to <strong>User Settings &rarr; Advanced</strong>.</li>
+            <li>Turn on <strong>Developer Mode</strong>.</li>
+            <li>Right-click (desktop) or long-press (mobile) your profile name and tap <strong>Copy User ID</strong>.</li>
+          </ol>
+        </details>
+
         <div class="field">
           <label for="status">Membership Status</label>
           <select id="status" name="status">
@@ -65,12 +86,12 @@
 
         <div class="field">
           <label for="notes">Additional Details (Optional)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Optional context or notes."></textarea>
+          <textarea id="notes" name="notes" rows="3" placeholder="Optional context, previous usernames, or specific request notes."></textarea>
         </div>
 
         <label class="checkbox-row" for="confirm">
           <input id="confirm" type="checkbox" required />
-          <span>Verification may be required; eligible personal data is scheduled for removal within 30 calendar days, excluding statutory/security logs.</span>
+          <span>I understand verification may be required; eligible personal data is scheduled for removal within 30 calendar days, excluding statutory and immutable security logs as outlined in our <a href="../terms-policy/">Terms &amp; Policy</a>.</span>
         </label>
 
         <div id="formError" class="form-error hidden" role="alert"></div>
@@ -82,6 +103,10 @@
       <div class="check-circle" aria-hidden="true">&#10003;</div>
       <h2>Request Received</h2>
       <p>Logged for <strong id="submittedUser"></strong>.</p>
+      <div class="receipt-box">
+        <span>Receipt ID</span>
+        <code id="receiptId">MBD-PENDING</code>
+      </div>
       <div class="thank-actions">
         <button type="button" id="copyReceiptBtn" class="btn btn-ghost">Copy Request Receipt</button>
         <a href="../" class="btn btn-teal">Return to Home</a>
@@ -89,18 +114,23 @@
       <p id="copyStatus" class="copy-status hidden"></p>
     </div>
 
-    <p class="notice">SLA: up to 30 calendar days after verification. Immutable security and legally mandated records remain excluded.</p>
+    <p class="notice">
+      SLA: up to 30 calendar days after verification. Immutable security and legally mandated records remain excluded.
+      Questions? Review <a href="../terms-policy/">Terms &amp; Policy</a>.
+    </p>
   </main>
 
   <footer class="foot">
     <div class="wrap wrap-narrow foot-inner">
-      <span>&copy; <span id="year">2026</span> MINI BANGLADESH Administration</span>
+      <span>&copy; <span id="year">2027</span> MINI BANGLADESH Administration</span>
       <div class="foot-links">
         <a href="../">Home</a>
-        <a href="../terms/">Terms &amp; Privacy</a>
+        <a href="../terms-policy/">Terms &amp; Policy</a>
       </div>
     </div>
   </footer>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite" hidden></div>
 
   <script src="../js/main.js"></script>
   <script src="../js/request.js"></script>
