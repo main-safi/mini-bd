@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="MPilW27gKdJAJnADMqvs3ouAhyYqpi6ZEgmpirVP4Vw" />
+  <title>MINI BANGLADESH — Bangladesh Discord Server &amp; Community (Mini BD)</title>
+  <meta
+    name="description"
+    content="MINI BANGLADESH (Mini BD / মিনি বাংলাদেশ ডিসকর্ড সার্ভার) — gaming lobbies, voice hangouts, tournaments, partner directory, and 30-day data erasure."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://main-safi.github.io/mini-bd/" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://main-safi.github.io/mini-bd/#org",
+          "name": "MINI BANGLADESH",
+          "alternateName": ["Mini BD", "মিনি বাংলাদেশ ডিসকর্ড সার্ভার"],
+          "url": "https://main-safi.github.io/mini-bd/",
+          "sameAs": ["https://discord.gg/Rd5nW3EXcH"]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I join MINI BANGLADESH?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Open https://discord.gg/Rd5nW3EXcH and complete Discord onboarding."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I request data deletion?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Submit your Discord username and 17-19 digit User ID at https://main-safi.github.io/mini-bd/request/ for processing within 30 calendar days."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">BD</span>
+        <span>MINI BANGLADESH</span>
+      </a>
+      <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="siteNav" aria-label="Primary">
+        <a href="./" aria-current="page">Home</a>
+        <a href="#partners">Partners</a>
+        <a href="./request/">Deletion</a>
+        <a href="./terms/">Terms &amp; Policy</a>
+        <a
+          class="nav-invite"
+          href="https://discord.gg/Rd5nW3EXcH"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join Now
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="wrap">
+      <section class="hero-card" aria-labelledby="heroTitle">
+        <span class="hero-eyebrow">Bangla &amp; English Discord Hub</span>
+        <h1 class="hero-title" id="heroTitle">Welcome to MINI BANGLADESH</h1>
+        <p class="hero-copy">
+          <strong>Mini BD</strong> (মিনি বাংলাদেশ ডিসকর্ড সার্ভার) brings together gaming lobbies,
+          voice hangouts, tournaments, and community partners in a dark-purple social feed.
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn btn-primary"
+            href="https://discord.gg/Rd5nW3EXcH"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Join Server
+          </a>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="copyInviteBtn"
+            data-invite="https://discord.gg/Rd5nW3EXcH"
+          >
+            Copy Invite
+          </button>
+          <a class="btn btn-ghost" href="./request/">Request Data Deletion</a>
+        </div>
+        <div class="hero-meta">
+          <span>Invite: discord.gg/Rd5nW3EXcH</span>
+          <span>Erasure SLA: &le; 30 calendar days</span>
+        </div>
+      </section>
+
+      <section class="section" id="partners" aria-labelledby="partnersHeading">
+        <div class="section-head">
+          <div>
+            <h2 id="partnersHeading">Partner Servers</h2>
+            <p>Live feed backed by <span class="mono">./data/partners.txt</span> with fallback support.</p>
+          </div>
+        </div>
+
+        <div class="feed-toolbar">
+          <input
+            type="search"
+            class="search-input"
+            id="partnerSearch"
+            placeholder="Search partners by name, tag, or description..."
+            aria-label="Search partners"
+          />
+          <div class="filter-pills" role="group" aria-label="Filter partners by category">
+            <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-filter="gaming" aria-pressed="false">Gaming</button>
+            <button type="button" class="pill" data-filter="vc" aria-pressed="false">Voice</button>
+            <button type="button" class="pill" data-filter="community" aria-pressed="false">Community</button>
+          </div>
+        </div>
+
+        <div class="partners-grid" id="partnersGrid" aria-live="polite">
+          <div class="status-banner">Loading partner servers...</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>&copy; <span id="year">2026</span> MINI BANGLADESH</span>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="./terms/">Terms &amp; Policy</a>
+        <a href="./request/">Data Deletion</a>
+        <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/partners.data.js"></script>
+  <script src="./js/partners-parser.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/feed.js"></script>
+</body>
+</html>
