@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+
 Sitemap: https://main-safi.github.io/mini-bd/sitemap.xml
