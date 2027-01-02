@@ -6,73 +6,224 @@
   <title>Data Deletion Request — MINI BANGLADESH</title>
   <meta
     name="description"
-    content="Submit a PDPA 2026 data erasure request for MINI BANGLADESH (sister community of Bangali Chill Zone) under our 30-calendar-day SLA."
+    content="Submit a PDPA 2026 data erasure request for MINI BANGLADESH (sister community of Bangali Chill Zone) under our 30-day SLA."
   />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#0f1320" />
   <link rel="canonical" href="https://main-safi.github.io/mini-bd/request/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
-  <link rel="stylesheet" href="../css/main.css" />
-  <link rel="stylesheet" href="../css/request.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" />
+  <link rel="stylesheet" href="../css/minibd-discord.css" />
+
+  <style>
+    .portal-wrap {
+      width: min(760px, 100% - 2rem);
+      margin-inline: auto;
+      padding: clamp(2.5rem, 6vw, 4rem) 0;
+    }
+
+    .portal-head {
+      margin-bottom: 1.5rem;
+    }
+
+    .portal-head h1 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .portal-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 3vw, 2rem);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      margin-bottom: 1rem;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+    }
+
+    .id-tip {
+      margin-bottom: 1rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .id-tip summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .id-tip ol {
+      margin: 0.55rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.35rem 0 1.2rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .consent input {
+      margin-top: 0.2rem;
+      accent-color: var(--brand);
+    }
+
+    .error-msg {
+      margin-bottom: 1rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(225, 29, 72, 0.14);
+      border: 1px solid rgba(225, 29, 72, 0.45);
+      color: #fecdd3;
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .receipt-panel {
+      text-align: center;
+    }
+
+    .receipt-panel h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.5rem;
+    }
+
+    .receipt-panel p {
+      margin: 0 0 1rem;
+      color: var(--muted);
+    }
+
+    .receipt-code {
+      display: inline-block;
+      padding: 0.55rem 0.95rem;
+      margin-bottom: 1.2rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border-accent);
+      color: var(--teal-bright);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+    }
+
+    .receipt-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .portal-note {
+      margin-top: 1rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--soft);
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
   <header class="topbar">
-    <div class="wrap wrap-narrow topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">BD</span> MINI BANGLADESH</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="siteNav" aria-label="Primary">
-        <a href="../">Home</a>
+    <div class="container topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge" aria-hidden="true">BD</span>
+        MINI BANGLADESH
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../#partners">Partners</a>
+        <a href="../#faq">FAQ</a>
         <a href="../terms-policy/">Terms &amp; Policy</a>
-        <a class="nav-invite" href="./">Deletion Portal</a>
+        <a href="./">Deletion</a>
       </nav>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </div>
   </header>
 
-  <main id="main-content" class="wrap wrap-narrow request-main">
-    <div class="page-head">
-      <span class="kicker">Privacy &amp; PDPA 2026 Erasure</span>
-      <h1 class="page-title">Data Erasure &amp; Deletion Request</h1>
-      <p class="subtitle">
-        Request deletion of eligible <strong>MINI BANGLADESH</strong> telemetry before or after leaving.
-        Processed within 30 calendar days after verification.
-      </p>
+  <main class="portal-wrap">
+    <div class="portal-head">
+      <p class="hero-kicker">PDPA 2026 &middot; 30-Day SLA</p>
+      <h1>Data Deletion Request</h1>
+      <p>Request removal of eligible MINI BANGLADESH data before or after leaving.</p>
     </div>
 
-    <div class="steps" aria-label="Request steps">
-      <div class="step active" id="step1"><span>1</span> Submit ID</div>
-      <div class="step" id="step2"><span>2</span> Verify</div>
-      <div class="step" id="step3"><span>3</span> Purged &le; 30d</div>
-    </div>
-
-    <div class="panel" id="formPanel">
+    <div class="portal-card" id="formCard">
       <form id="deletionForm" novalidate>
-        <div class="field-grid">
+        <div class="form-row">
           <div class="field">
             <label for="discordUser">Discord Username</label>
             <input id="discordUser" name="discordUser" type="text" autocomplete="username" placeholder="e.g. username" required />
-            <small class="hint">Current handle or last known display name.</small>
           </div>
           <div class="field">
             <label for="discordId">Discord User ID</label>
             <input id="discordId" name="discordId" type="text" inputmode="numeric" pattern="\d{17,19}" placeholder="17–19 digits" required />
-            <small class="hint">Developer Mode &rarr; Copy User ID.</small>
           </div>
         </div>
 
-        <details class="id-helper">
-          <summary>Need help finding your 17&ndash;19 digit User ID?</summary>
+        <details class="id-tip">
+          <summary>How to copy your 17&ndash;19 digit User ID</summary>
           <ol>
-            <li>Open Discord and go to <strong>User Settings &rarr; Advanced</strong>.</li>
-            <li>Turn on <strong>Developer Mode</strong>.</li>
-            <li>Right-click (desktop) or long-press (mobile) your profile name and tap <strong>Copy User ID</strong>.</li>
+            <li>Open Discord &rarr; <strong>User Settings &rarr; Advanced</strong>.</li>
+            <li>Enable <strong>Developer Mode</strong>.</li>
+            <li>Right-click or long-press your profile and choose <strong>Copy User ID</strong>.</li>
           </ol>
         </details>
 
@@ -85,54 +236,108 @@
         </div>
 
         <div class="field">
-          <label for="notes">Additional Details (Optional)</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Optional context, previous usernames, or specific request notes."></textarea>
+          <label for="notes">Notes (Optional)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Optional context or previous handle."></textarea>
         </div>
 
-        <label class="checkbox-row" for="confirm">
+        <label class="consent" for="confirm">
           <input id="confirm" type="checkbox" required />
-          <span>I understand verification may be required; eligible personal data is scheduled for removal within 30 calendar days, excluding statutory and immutable security logs as outlined in our <a href="../terms-policy/">Terms &amp; Policy</a>.</span>
+          <span>Verification may be required; eligible data is scheduled for removal within 30 calendar days, excluding statutory and security logs (<a href="../terms-policy/">Terms &amp; Policy</a>).</span>
         </label>
 
-        <div id="formError" class="form-error hidden" role="alert"></div>
-        <button type="submit" id="submitBtn" class="btn btn-teal btn-full">Submit Deletion Request</button>
+        <div id="formError" class="error-msg hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Submit Deletion Request</button>
       </form>
     </div>
 
-    <div class="panel thank-you hidden" id="thankYouPanel" aria-live="polite">
-      <div class="check-circle" aria-hidden="true">&#10003;</div>
-      <h2>Request Received</h2>
-      <p>Logged for <strong id="submittedUser"></strong>.</p>
-      <div class="receipt-box">
-        <span>Receipt ID</span>
-        <code id="receiptId">MBD-PENDING</code>
+    <div class="portal-card receipt-panel hidden" id="receiptCard" aria-live="polite">
+      <h2>Request Logged</h2>
+      <p>Recorded for <strong id="receiptUser"></strong>.</p>
+      <div class="receipt-code" id="receiptCode">MBD-000000</div>
+      <div class="receipt-actions">
+        <button type="button" class="btn btn-ghost" id="copyReceiptBtn">Copy Receipt</button>
+        <a href="../" class="btn btn-primary">Back to Home</a>
       </div>
-      <div class="thank-actions">
-        <button type="button" id="copyReceiptBtn" class="btn btn-ghost">Copy Request Receipt</button>
-        <a href="../" class="btn btn-teal">Return to Home</a>
-      </div>
-      <p id="copyStatus" class="copy-status hidden"></p>
+      <p id="copyNote" class="hidden" style="margin-top:0.8rem;color:var(--teal-bright);font-size:0.86rem;"></p>
     </div>
 
-    <p class="notice">
-      SLA: up to 30 calendar days after verification. Immutable security and legally mandated records remain excluded.
-      Questions? Review <a href="../terms-policy/">Terms &amp; Policy</a>.
-    </p>
+    <p class="portal-note">SLA: up to 30 calendar days after verification. Immutable security logs remain excluded.</p>
   </main>
 
-  <footer class="foot">
-    <div class="wrap wrap-narrow foot-inner">
-      <span>&copy; <span id="year">2027</span> MINI BANGLADESH Administration</span>
-      <div class="foot-links">
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2027 MINI BANGLADESH &middot; Sister Community of Bangali Chill Zone</span>
+      <div class="footer-links">
         <a href="../">Home</a>
         <a href="../terms-policy/">Terms &amp; Policy</a>
+        <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="copyToast" role="status" aria-live="polite" hidden></div>
+  <script>
+    const form = document.getElementById("deletionForm");
+    const errorEl = document.getElementById("formError");
+    const formCard = document.getElementById("formCard");
+    const receiptCard = document.getElementById("receiptCard");
+    const receiptUser = document.getElementById("receiptUser");
+    const receiptCode = document.getElementById("receiptCode");
+    const copyReceiptBtn = document.getElementById("copyReceiptBtn");
+    const copyNote = document.getElementById("copyNote");
 
-  <script src="../js/main.js"></script>
-  <script src="../js/request.js"></script>
+    let latestReceiptText = "";
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const user = document.getElementById("discordUser").value.trim();
+      const userId = document.getElementById("discordId").value.trim();
+      const status = document.getElementById("status").value;
+      const notes = document.getElementById("notes").value.trim();
+      const confirmed = document.getElementById("confirm").checked;
+
+      if (!user) {
+        showError("Enter your Discord username.");
+        return;
+      }
+      if (!/^\d{17,19}$/.test(userId)) {
+        showError("Discord User ID must be 17 to 19 digits.");
+        return;
+      }
+      if (!confirmed) {
+        showError("Confirm the erasure notice before submitting.");
+        return;
+      }
+
+      errorEl.classList.add("hidden");
+      const code = "MBD-" + Date.now().toString(36).toUpperCase().slice(-6);
+      latestReceiptText = [
+        "MINI BANGLADESH Erasure Receipt",
+        "Receipt: " + code,
+        "Username: " + user,
+        "User ID: " + userId,
+        "Status: " + status,
+        notes ? "Notes: " + notes : null
+      ].filter(Boolean).join("\n");
+
+      receiptUser.textContent = user + " (" + userId + ")";
+      receiptCode.textContent = code;
+      formCard.classList.add("hidden");
+      receiptCard.classList.remove("hidden");
+    });
+
+    function showError(msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.remove("hidden");
+    }
+
+    copyReceiptBtn.addEventListener("click", async () => {
+      if (!latestReceiptText) return;
+      try {
+        await navigator.clipboard.writeText(latestReceiptText);
+        copyNote.textContent = "Receipt copied to clipboard.";
+        copyNote.classList.remove("hidden");
+      } catch (_) {}
+    });
+  </script>
 </body>
 </html>
