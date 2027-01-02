@@ -9,186 +9,213 @@
     content="Terms of Service, Privacy Policy, AutoMod rules, and PDPA 2026 30-day erasure policy for MINI BANGLADESH — sister community of Bangali Chill Zone."
   />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0d9488" />
+  <meta name="theme-color" content="#0f1320" />
   <link rel="canonical" href="https://main-safi.github.io/mini-bd/terms-policy/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" />
-  <link rel="stylesheet" href="../css/main.css" />
-  <link rel="stylesheet" href="../css/terms.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" />
+  <link rel="stylesheet" href="../css/minibd-discord.css" />
+
+  <style>
+    .policy-wrap {
+      width: min(1040px, 100% - 2rem);
+      margin-inline: auto;
+      padding: clamp(2.5rem, 6vw, 4rem) 0;
+    }
+
+    .policy-head {
+      margin-bottom: 2rem;
+    }
+
+    .policy-head h1 {
+      margin: 0.35rem 0 0.5rem;
+      font-size: clamp(2rem, 4.2vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .policy-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .policy-nav {
+      position: sticky;
+      top: 5.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .policy-nav a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 0.42rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .policy-nav a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+      text-decoration: none;
+    }
+
+    .policy-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .policy-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+    }
+
+    .policy-section h2 {
+      margin: 0 0 0.6rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .policy-section p,
+    .policy-section li {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .policy-section ul,
+    .policy-section ol {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .policy-section li + li {
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 820px) {
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .policy-nav {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
   <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">BD</span> MINI BANGLADESH</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav" id="siteNav" aria-label="Primary">
-        <a href="../">Home</a>
+    <div class="container topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-badge" aria-hidden="true">BD</span>
+        MINI BANGLADESH
+      </a>
+      <nav class="nav-links" aria-label="Primary">
         <a href="../#partners">Partners</a>
-        <a href="../request/">Data Deletion</a>
-        <a class="nav-invite" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Server</a>
+        <a href="../#faq">FAQ</a>
+        <a href="./">Terms &amp; Policy</a>
+        <a href="../request/">Deletion</a>
       </nav>
+      <a class="btn btn-primary btn-sm" href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Join Discord</a>
     </div>
   </header>
 
-  <main id="main-content" class="wrap terms-main">
-    <div class="terms-head">
-      <div class="hero-meta">
-        <span class="kicker">Charter &amp; Privacy</span>
-        <span class="meta-chip">PDPA 2026 &middot; v2.0</span>
-      </div>
-      <h1 class="page-title">Terms of Service &amp; Privacy Policy</h1>
-      <p class="subtitle">
-        Community rules, data practices, and erasure rights for <strong>MINI BANGLADESH</strong>
-        (official sister community of <strong>Bangali Chill Zone</strong>).
+  <main class="policy-wrap">
+    <div class="policy-head">
+      <p class="hero-kicker">PDPA 2026 &middot; Updated January 2027</p>
+      <h1>Terms &amp; Privacy Policy</h1>
+      <p>
+        Charter, moderation standards, and data erasure terms for <strong>MINI BANGLADESH</strong>
+        (sister community of <strong>Bangali Chill Zone</strong>).
       </p>
-      <p class="terms-updated">Last updated: <code>January 2027</code> &middot; Timezone: <code>UTC+6</code></p>
     </div>
 
-    <div class="tldr-grid" aria-label="Key policy highlights">
-      <div class="tldr-card">
-        <span>PII Sales</span>
-        <strong>0 Brokers</strong>
-        <p>We never sell, rent, or trade member personal data.</p>
-      </div>
-      <div class="tldr-card">
-        <span>Erasure SLA</span>
-        <strong>&le; 30 Calendar Days</strong>
-        <p>Verified deletion requests are purged within 30 days.</p>
-      </div>
-      <div class="tldr-card">
-        <span>Security Logs</span>
-        <strong>Scoped &amp; Minimal</strong>
-        <p>AutoMod &amp; raid-prevention logs are kept strictly for safety.</p>
-      </div>
-    </div>
-
-    <div class="terms-layout">
-      <aside class="toc-wrap" aria-label="Table of contents">
-        <details class="toc-box" open>
-          <summary>On this page</summary>
-          <nav class="toc-nav" id="tocNav">
-            <a href="#overview" class="active">1. Overview &amp; Affiliation</a>
-            <a href="#rules">2. Server Rules &amp; Conduct</a>
-            <a href="#data-collection">3. Data We Collect</a>
-            <a href="#automod">4. AutoMod &amp; Security Logs</a>
-            <a href="#erasure">5. PDPA 2026 &amp; 30-Day Erasure</a>
-            <a href="#partners-policy">6. Partner Servers</a>
-            <a href="#contact">7. Appeals &amp; Contact</a>
-          </nav>
-        </details>
+    <div class="policy-grid">
+      <aside class="policy-nav" aria-label="Policy sections">
+        <a href="#overview">1. Overview</a>
+        <a href="#rules">2. Server Rules</a>
+        <a href="#data">3. Data &amp; Logs</a>
+        <a href="#erasure">4. 30-Day Erasure</a>
+        <a href="#partners-terms">5. Partner Servers</a>
       </aside>
 
-      <article class="terms-content">
+      <div class="policy-sections">
         <section id="overview" class="policy-section">
           <h2>1. Overview &amp; Affiliation</h2>
           <p>
-            <strong>MINI BANGLADESH</strong> (also known as <em>Mini BD</em> / মিনি বাংলাদেশ ডিসকর্ড সার্ভার) is a
-            Bangladeshi and Bangla Discord community and the official sister server of <strong>Bangali Chill Zone</strong>.
-            By joining via <code>discord.gg/Rd5nW3EXcH</code> or using this website, you agree to these Terms and Privacy practices.
-          </p>
-          <p>
-            You must also follow Discord's own Terms of Service and Community Guidelines at all times.
+            <strong>MINI BANGLADESH</strong> (Mini BD / মিনি বাংলাদেশ ডিসকর্ড সার্ভার) is a Bangladeshi and Bangla
+            Discord community and the official sister server of <strong>Bangali Chill Zone</strong>. Joining via
+            <code>discord.gg/Rd5nW3EXcH</code> or using this site means you accept these terms and Discord's rules.
           </p>
         </section>
 
         <section id="rules" class="policy-section">
-          <h2>2. Server Rules &amp; Conduct</h2>
-          <p>All members pass a 7-rule screening gate before accessing main channels:</p>
+          <h2>2. Server Rules</h2>
           <ul>
-            <li><strong>Respectful chat:</strong> No hate speech, harassment, slurs, or targeted abuse.</li>
-            <li><strong>Safe content only:</strong> No NSFW, gore, piracy, malware, or illegal links.</li>
-            <li><strong>No spam or raids:</strong> No flooding, unsolicited DM advertising, scams, or ban evasion.</li>
-            <li><strong>Clean channels &amp; VCs:</strong> Keep topics in designated channels and avoid mic-spam or disruption.</li>
-            <li><strong>Protect privacy:</strong> No doxxing, sharing private DMs without consent, or leaking personal info.</li>
-            <li><strong>Follow staff &amp; AutoMod:</strong> Respect moderation decisions; use tickets/modmail for appeals.</li>
-            <li><strong>Policy acceptance:</strong> Ongoing participation indicates acceptance of these terms and erasure rules.</li>
+            <li>Keep chat respectful; no hate speech, slurs, or harassment.</li>
+            <li>No NSFW, gore, piracy, malware, or illegal links.</li>
+            <li>No spam, raids, DM ads, scams, or ban evasion.</li>
+            <li>Use proper channels, keep VCs clean, and never doxx members.</li>
+            <li>Follow staff and AutoMod; use modmail or tickets for appeals.</li>
           </ul>
         </section>
 
-        <section id="data-collection" class="policy-section">
-          <h2>3. Data We Collect</h2>
+        <section id="data" class="policy-section">
+          <h2>3. Data &amp; Security Logs</h2>
           <p>
-            We practice data minimization. When you interact with MINI BANGLADESH or our web portals, limited
-            operational data may be processed:
-          </p>
-          <ul>
-            <li><strong>Discord Identifiers:</strong> Your Discord username, display name, and 17&ndash;19 digit User ID.</li>
-            <li><strong>Community Activity:</strong> Roles, tournament sign-ups, polls, and support ticket messages you voluntarily submit.</li>
-            <li><strong>Deletion Portal Inputs:</strong> Username, User ID, membership status, and optional notes submitted at <a href="../request/">/request/</a> solely to verify and fulfill your erasure request.</li>
-          </ul>
-          <p class="callout-note">
-            <strong>Zero Data Brokerage:</strong> MINI BANGLADESH never sells, rents, or monetizes member personal information to advertisers or third-party data brokers.
-          </p>
-        </section>
-
-        <section id="automod" class="policy-section">
-          <h2>4. AutoMod &amp; Security Logs</h2>
-          <p>
-            To protect members from raids, phishing links, and ban evasion, server bots and AutoMod record minimal
-            immutable security telemetry (such as moderation actions, ban IDs, and flagged link events).
-          </p>
-          <p>
-            Immutable security logs and legally mandated records are retained strictly as needed for server safety
-            and compliance, and are excluded from routine deletion purges.
+            We do not sell or broker member personal data. Operational records may include your Discord username,
+            17&ndash;19 digit User ID, chosen roles, event sign-ups, and support tickets. Minimal AutoMod and
+            anti-raid logs remain excluded from routine purges.
           </p>
         </section>
 
         <section id="erasure" class="policy-section">
-          <h2>5. PDPA 2026 &amp; 30-Day Erasure</h2>
-          <p>
-            Under our PDPA 2026 alignment, active and former members may request deletion of eligible personal data
-            at any time.
-          </p>
+          <h2>4. PDPA 2026 &amp; 30-Day Erasure</h2>
           <ol>
-            <li>Submit your Discord username and 17&ndash;19 digit User ID through the <a href="../request/">Data Deletion Portal</a>.</li>
-            <li>Save your generated <strong>MBD Receipt ID</strong> for reference.</li>
-            <li>Staff may request brief verification to prevent unauthorized third-party erasure requests.</li>
-            <li>Eligible personal data is purged within <strong>30 calendar days</strong> after verification.</li>
+            <li>Submit your Discord username and 17&ndash;19 digit User ID on the <a href="../request/">Data Deletion Portal</a>.</li>
+            <li>Keep your generated receipt ID for reference.</li>
+            <li>After verification, eligible data is removed within 30 calendar days.</li>
           </ol>
-          <div class="inline-cta">
-            <a href="../request/" class="btn btn-teal">Open Deletion Portal</a>
-          </div>
         </section>
 
-        <section id="partners-policy" class="policy-section">
-          <h2>6. Partner Servers</h2>
+        <section id="partners-terms" class="policy-section">
+          <h2>5. Partner Servers</h2>
           <p>
-            Allied communities featured in our <a href="../#partners">Partner Servers</a> section operate
-            independently under their own moderation teams and privacy policies. MINI BANGLADESH vets partners for
-            baseline anti-raid and anti-scam standards, but is not responsible for external server content or policies.
+            Featured <a href="../#partners">Partner Servers</a> run independently with their own moderation teams
+            and privacy rules.
           </p>
         </section>
-
-        <section id="contact" class="policy-section">
-          <h2>7. Appeals &amp; Contact</h2>
-          <p>
-            To appeal a moderation action, report a rule violation, or ask a privacy question, open a modmail or
-            support ticket inside MINI BANGLADESH via <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">discord.gg/Rd5nW3EXcH</a>.
-          </p>
-        </section>
-      </article>
+      </div>
     </div>
   </main>
 
-  <footer class="foot">
-    <div class="wrap foot-inner">
-      <span>&copy; <span id="year">2027</span> MINI BANGLADESH Administration &middot; Sister Community of Bangali Chill Zone</span>
-      <div class="foot-links">
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; 2027 MINI BANGLADESH &middot; Sister Community of Bangali Chill Zone</span>
+      <div class="footer-links">
         <a href="../">Home</a>
-        <a href="../request/">Request Data Deletion</a>
+        <a href="../request/">Data Deletion</a>
         <a href="https://discord.gg/Rd5nW3EXcH" target="_blank" rel="noopener noreferrer">Discord</a>
       </div>
     </div>
   </footer>
-
-  <script src="../js/main.js"></script>
-  <script src="../js/terms.js"></script>
 </body>
 </html>
